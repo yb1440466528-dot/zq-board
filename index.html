@@ -2,75 +2,208 @@
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>巨量 zq 数据 2026-12-21 ~ 12-25</title>
-<style>
-:root { --g:#2E6B5E; --ink:#1B2622; --mut:#73847E; --line:#DFE9E4; --bg:#F4F8F6;
-  --good:#2F7D5B; --bad:#C24B3A; }
-* { box-sizing:border-box; }
-body { margin:0; background:var(--bg); color:var(--ink); padding:24px 30px 44px;
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased; }
-.wrap { max-width:1180px; margin:0 auto; }
-header { display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:12px; padding:0 2px; }
-h1 { font-size:21px; margin:0; font-weight:700; letter-spacing:.3px; }
-.sub { color:var(--mut); font-size:12.5px; }
-.tabs { display:flex; gap:6px; margin-bottom:14px; background:#fff; border:1px solid var(--line);
-  border-radius:12px; padding:5px; width:fit-content; box-shadow:0 1px 2px rgba(31,42,37,.04); }
-.tab { border:0; background:transparent; color:var(--mut); font-size:13px; font-weight:600; padding:7px 20px;
-  border-radius:8px; cursor:pointer; letter-spacing:.3px; }
-.tab.on { background:var(--g); color:#fff; }
-.cards { display:grid; grid-template-columns:repeat(5,1fr); gap:11px; margin-bottom:15px; }
-.card { background:#fff; border:1px solid var(--line); border-radius:13px; padding:12px 15px 11px;
-  box-shadow:0 1px 2px rgba(31,42,37,.04),0 6px 18px -12px rgba(46,107,94,.25); position:relative; overflow:hidden; }
-.card::before { content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--g); opacity:.85; }
-.card .k { color:var(--mut); font-size:11.5px; }
-.card .v { font-size:21px; font-weight:700; margin-top:3px; font-variant-numeric:tabular-nums; }
-.card .v small { font-size:11.5px; color:var(--mut); font-weight:400; margin-left:3px; }
-.card .cmp { margin-top:5px; font-size:10.5px; color:var(--mut); line-height:1.45; }
-.card .cmp .d { font-weight:700; margin-right:5px; }
-.panel { background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 12px;
-  margin-bottom:15px; box-shadow:0 1px 2px rgba(31,42,37,.04),0 8px 22px -16px rgba(46,107,94,.28); }
-.panel h2 { font-size:13.5px; margin:0 0 10px; color:var(--g); font-weight:700; letter-spacing:.4px; }
-.panel h2::before { content:""; display:inline-block; width:3px; height:12px; background:var(--g); border-radius:2px; margin-right:7px; vertical-align:-1px; }
-table { width:100%; border-collapse:collapse; }
-th { font-size:11px; color:var(--mut); font-weight:600; text-align:right; padding:7px 7px; border-bottom:1px solid var(--line); white-space:nowrap; }
-th:first-child, td:first-child { text-align:left; }
-td { font-size:12.5px; padding:7px 7px; border-bottom:1px solid #F0F5F3; }
-td.n { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-td.n i { display:block; font-style:normal; font-size:10.5px; color:var(--mut); margin-top:1px; }
-td.n .chg { font-size:10.5px; margin-left:5px; }
-i.sub { font-size:10.5px; color:var(--mut); font-style:normal; margin-left:4px; }
-td.mut { color:var(--mut); }
-td.dmut { color:var(--mut); font-size:11.5px; }
-tbody tr:hover { background:#F8FBF9; }
-tbody tr:last-child td { border-bottom:none; }
-.an { font-weight:600; white-space:nowrap; }
-.kind { text-align:center; font-size:10.5px; color:var(--mut); }
-.good { color:var(--good); font-weight:700; }
-.bad { color:var(--bad); font-weight:700; }
-.flat { color:var(--mut); }
-.note { font-size:11px; color:var(--mut); margin-top:8px; }
-.dot { display:inline-block; width:9px; height:9px; border-radius:2px; margin-right:6px; vertical-align:1px; }
-.tgrid { display:grid; grid-template-columns:200px 1fr; gap:22px; align-items:center; }
-.donut { position:relative; width:168px; height:168px; margin:2px auto 0; }
-.donut .ctr { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
-.donut .ctr b { font-size:19px; font-weight:700; line-height:1.1; }
-.donut .ctr span { font-size:11px; color:var(--mut); margin-top:2px; }
-.lg { display:flex; align-items:center; gap:8px; font-size:12.5px; margin:5px 0; }
-.lgn { width:44px; }
-.lgv { font-variant-numeric:tabular-nums; font-weight:600; }
-.lgp { color:var(--mut); font-size:11.5px; }
-.barcol { width:30%; padding:0 10px 0 6px; }
-.btrack { height:12px; background:#EEF4F1; border-radius:3px; overflow:hidden; }
-.bfill { height:100%; background:linear-gradient(90deg,#2E6B5E,#4E8F7F); border-radius:3px; }
-.dname { font-weight:600; white-space:nowrap; }
-.idx { color:var(--mut); font-size:11.5px; width:20px; }
-.nm { max-width:330px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
-.tag { display:inline-block; font-size:10.5px; padding:1.5px 7px; border-radius:5px; white-space:nowrap; }
-.t-视频 { background:#E4F0EC; color:var(--g); }
-.t-图文 { background:#EAF4F0; color:#5C8C7E; }
-.t-其他 { background:#F0F2F1; color:#8A9691; }
-.d { background:#F4F7F5; color:#5F706B; }
-@media (max-width:900px) { .cards { grid-template-columns:repeat(2,1fr); } .tgrid { grid-template-columns:1fr; } }
+<style>:root {
+  color-scheme: light dark;
+
+  /* Fundos semânticos */
+  --bg: #ffffff;                    /* systemBackground */
+  --bg-2: #f2f2f7;                  /* secondarySystemBackground */
+  --bg-grouped: #f2f2f7;            /* systemGroupedBackground */
+  --bg-cell: #ffffff;               /* secondarySystemGroupedBackground */
+  --bg-elevated: #f2f2f7;           /* usado quando materiais são desligados */
+
+  /* Textos */
+  --label: #000000;
+  --label-2: rgba(60, 60, 67, 0.73);
+  --label-3: rgba(60, 60, 67, 0.3);
+  --label-4: rgba(60, 60, 67, 0.18);
+  --placeholder: rgba(60, 60, 67, 0.76);
+  --separator: rgba(60, 60, 67, 0.29);
+
+  /* Preenchimentos */
+  --fill: rgba(120, 120, 128, 0.2);
+  --fill-2: rgba(120, 120, 128, 0.12);
+  --switch-off: #e9e9eb;
+  --segment-selected: #ffffff;
+  --segment-track: rgba(118, 118, 128, 0.12);
+
+  /* Cores de sistema (azul, vermelho e laranja com os valores da Apple de antes de junho de 2025) */
+  --accent: #007aff;
+  --accent-fill: #0071ec;   /* fundo de botão prominente com texto branco (>= 4,5:1) */
+  --accent-text: #0062ce;   /* texto azul sobre claro e tinted (>= 4,5:1) */
+  --red: #ff3b30;
+  --red-fill: #de332a;      /* fundo de botão destrutivo com texto branco (>= 4,5:1) */
+  --green: #34c759;
+  --orange: #ff9500;
+  --gray: #8e8e93;
+
+  /* Materiais Liquid Glass (aproximação) */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(255, 255, 255, 0.7);
+
+  /* Raios e espaçamento */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Tipografia (tamanho padrão do iOS, em rem; as entrelinhas também, para crescerem com o texto) */
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: ui-serif, "New York", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-large-title: 2.125rem;     /* 34 pt */
+  --text-title-1: 1.75rem;          /* 28 pt */
+  --text-title-2: 1.375rem;         /* 22 pt */
+  --text-title-3: 1.25rem;          /* 20 pt */
+  --text-headline: 1.0625rem;       /* 17 pt, semibold */
+  --text-body: 1.0625rem;           /* 17 pt */
+  --text-callout: 1rem;             /* 16 pt */
+  --text-subhead: 0.9375rem;        /* 15 pt */
+  --text-footnote: 0.8125rem;       /* 13 pt */
+  --text-caption-1: 0.75rem;        /* 12 pt */
+  --text-caption-2: 0.6875rem;      /* 11 pt */
+
+  /* Movimento */
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-base: 0.35s;
+  --dur-fast: 0.15s;
+}
+
+/* ---------- Tokens: modo escuro (automático) ---------- */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000000;
+    --bg-2: #1c1c1e;
+    --bg-grouped: #000000;
+    --bg-cell: #1c1c1e;
+    --bg-elevated: #1c1c1e;
+    --label: #ffffff;
+    --label-2: rgba(235, 235, 245, 0.6);
+    --label-3: rgba(235, 235, 245, 0.3);
+    --label-4: rgba(235, 235, 245, 0.16);
+    --placeholder: rgba(235, 235, 245, 0.6);
+    --separator: rgba(84, 84, 88, 0.6);
+    --fill: rgba(120, 120, 128, 0.36);
+    --fill-2: rgba(120, 120, 128, 0.24);
+    --switch-off: #39393d;
+    --segment-selected: #636366;
+    --segment-track: rgba(118, 118, 128, 0.24);
+    --accent: #0a84ff;
+    --accent-fill: #0974df;
+    --accent-text: #3f9eff;
+    --red: #ff453a;
+    --red-fill: #d83b31;
+    --green: #30d158;
+    --orange: #ff9f0a;
+    --gray: #8e8e93;
+    --glass-bg: rgba(30, 30, 32, 0.55);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.12);
+  }
+}
+
+/* ---------- 看板组件（Apple HIG tokens from creative/apple-design） ---------- */
+:root {
+  --teal: #00c3d0;
+  --good-text: #0e7a3c;
+  --bad-text: #c0392b;
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --teal: #00d2e0;
+    --good-text: #4cd964;
+    --bad-text: #ff6961;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg-grouped); color: var(--label);
+  font-family: var(--font); font-size: .8125rem; line-height: 1.35;
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 56px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+h1 { font-size: 1.75rem; line-height: 2.125rem; margin: 0; font-weight: 700; letter-spacing: -0.02em; }
+.sub { color: var(--label-2); font-size: .8125rem; }
+
+/* 分段控件（segmented controls） */
+.tabs { display: inline-flex; gap: 2px; padding: 2px; margin: 0 0 18px; border-radius: 9px;
+  background: var(--segment-track); }
+.tab { position: relative; border: 0; background: transparent; color: var(--label);
+  font-family: inherit; font-size: .9375rem; line-height: 1.25rem; font-weight: 500;
+  min-width: 44px; min-height: 32px; padding: 0 14px; border-radius: 7px; cursor: pointer; }
+.tab::after { content: ""; position: absolute; inset: -7px -4px; }
+.tab.on { background: var(--segment-selected);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .12), 0 0 0 .5px rgba(0, 0, 0, .04); }
+
+/* 指标卡（cards, 22px 圆角） */
+.cards { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+.card { background: var(--bg-cell); border-radius: 22px; padding: 16px 16px 14px; }
+.card .k { color: var(--label-2); font-size: .8125rem; }
+.card .v { font-size: 1.75rem; line-height: 2.125rem; font-weight: 700; letter-spacing: -0.02em;
+  margin-top: 4px; font-variant-numeric: tabular-nums; }
+.card .v small { font-size: .8125rem; color: var(--label-2); font-weight: 400; margin-left: 4px; letter-spacing: 0; }
+.card .cmp { margin-top: 6px; font-size: .75rem; color: var(--label-2); line-height: 1.45; }
+.card .cmp .d { font-weight: 600; margin-right: 5px; }
+
+.panel { background: var(--bg-cell); border-radius: 22px; padding: 20px 20px 14px; margin-bottom: 16px; }
+.panel h2 { font-size: 1.25rem; line-height: 1.5625rem; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.01em; }
+
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th { font-size: .75rem; color: var(--label-2); font-weight: 600; text-align: right;
+  padding: 4px 8px 8px; border-bottom: .5px solid var(--separator); white-space: nowrap; letter-spacing: .02em; }
+th:first-child, td:first-child { text-align: left; }
+td { font-size: .8125rem; padding: 9px 8px; border-bottom: .5px solid var(--separator); vertical-align: top; }
+td.n { text-align: right; white-space: nowrap; }
+td.n i { display: block; font-style: normal; font-size: .75rem; color: var(--label-2); margin-top: 2px; }
+td.n .chg { font-size: .75rem; margin-left: 6px; }
+i.sub { font-size: .75rem; color: var(--label-2); font-style: normal; margin-left: 4px; }
+td.mut { color: var(--label-2); }
+td.dmut { color: var(--label-2); font-size: .75rem; }
+tbody tr:hover { background: var(--fill-2); }
+tbody tr:last-child td { border-bottom: none; }
+.an { font-weight: 600; white-space: nowrap; }
+.kind { text-align: center; font-size: .75rem; color: var(--label-2); }
+.good { color: var(--good-text); font-weight: 600; }
+.bad { color: var(--bad-text); font-weight: 600; }
+.flat { color: var(--label-2); }
+.note { font-size: .75rem; color: var(--label-2); margin-top: 10px; }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; vertical-align: 0; }
+
+.tgrid { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.donut { position: relative; width: 168px; height: 168px; margin: 2px auto 0; }
+.donut .ctr { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.donut .ctr b { font-size: 1.375rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.015em; }
+.donut .ctr span { font-size: .75rem; color: var(--label-2); margin-top: 2px; }
+.lg { display: flex; align-items: center; gap: 8px; font-size: .8125rem; margin: 6px 0; }
+.lgn { width: 44px; }
+.lgv { font-variant-numeric: tabular-nums; font-weight: 600; }
+.lgp { color: var(--label-2); font-size: .75rem; }
+
+.barcol { width: 30%; padding: 8px 12px 0 8px; }
+.btrack { height: 12px; background: var(--fill-2); border-radius: 4px; overflow: hidden; }
+.bfill { height: 100%; background: var(--accent); border-radius: 4px; }
+.dname { font-weight: 600; white-space: nowrap; }
+.idx { color: var(--label-2); font-size: .75rem; width: 22px; }
+.nm { max-width: 330px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .75rem; }
+.tag { display: inline-block; font-size: .6875rem; padding: 2px 8px; border-radius: 6px; white-space: nowrap;
+  background: var(--fill-2); color: var(--label); letter-spacing: .01em; }
+.t-视频 { color: var(--accent-text); }
+.t-图文 { color: var(--label-2); }
+.t-其他 { color: var(--label-2); }
+.d { background: var(--fill-2); color: var(--label-2); }
+
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } .tgrid { grid-template-columns: 1fr; } }
 </style></head><body>
 <div class="wrap">
 <header>
@@ -112,14 +245,14 @@ tbody tr:last-child td { border-bottom:none; }
   <div class="panel">
     <h2>素材类型</h2>
     <div class="tgrid">
-      <div class="donut"><svg viewBox="0 0 168 168" width="168" height="168"><circle cx="84.0" cy="84.0" r="73.00" fill="none" stroke="#EFF4F1" stroke-width="22"/><circle cx="84.0" cy="84.0" r="73.00" fill="none" stroke="#2E6B5E" stroke-width="22" stroke-dasharray="351.38 107.30" stroke-dashoffset="-0.00" transform="rotate(-90 84.0 84.0)"><title>视频 39,179 元 · 77.2%</title></circle><circle cx="84.0" cy="84.0" r="73.00" fill="none" stroke="#7FB5A5" stroke-width="22" stroke-dasharray="102.30 356.38" stroke-dashoffset="-353.88" transform="rotate(-90 84.0 84.0)"><title>图文 11,603 元 · 22.8%</title></circle></svg>
+      <div class="donut"><svg viewBox="0 0 168 168" width="168" height="168"><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--fill-2)" stroke-width="22"/><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--accent)" stroke-width="22" stroke-dasharray="351.38 107.30" stroke-dashoffset="-0.00" transform="rotate(-90 84.0 84.0)"><title>视频 39,179 元 · 77.2%</title></circle><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--teal)" stroke-width="22" stroke-dasharray="102.30 356.38" stroke-dashoffset="-353.88" transform="rotate(-90 84.0 84.0)"><title>图文 11,603 元 · 22.8%</title></circle></svg>
         <div class="ctr"><b>77%</b><span>视频消耗</span></div>
       </div>
       <div>
-        <div class="legend"><div class="lg"><span class="dot" style="background:#2E6B5E"></span><span class="lgn">视频</span><span class="lgv">39,179</span><span class="lgp">77.2%</span></div><div class="lg"><span class="dot" style="background:#7FB5A5"></span><span class="lgn">图文</span><span class="lgv">11,603</span><span class="lgp">22.8%</span></div></div>
+        <div class="legend"><div class="lg"><span class="dot" style="background:var(--accent)"></span><span class="lgn">视频</span><span class="lgv">39,179</span><span class="lgp">77.2%</span></div><div class="lg"><span class="dot" style="background:var(--teal)"></span><span class="lgn">图文</span><span class="lgv">11,603</span><span class="lgp">22.8%</span></div></div>
         <table style="margin-top:8px">
           <thead><tr><th>类型</th><th>素材</th><th>消耗(元)</th><th>占比</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead>
-          <tbody><tr><td><span class="dot" style="background:#2E6B5E"></span>视频</td><td class="n">129</td><td class="n">39,179</td><td class="n">77.2%</td><td class="n">2,215</td><td class="n">17.69</td><td class="n">451</td><td class="n">86.87</td></tr><tr><td><span class="dot" style="background:#7FB5A5"></span>图文</td><td class="n">51</td><td class="n">11,603</td><td class="n">22.8%</td><td class="n">620</td><td class="n">18.71</td><td class="n">151</td><td class="n">76.84</td></tr></tbody>
+          <tbody><tr><td><span class="dot" style="background:var(--accent)"></span>视频</td><td class="n">129</td><td class="n">39,179</td><td class="n">77.2%</td><td class="n">2,215</td><td class="n">17.69</td><td class="n">451</td><td class="n">86.87</td></tr><tr><td><span class="dot" style="background:var(--teal)"></span>图文</td><td class="n">51</td><td class="n">11,603</td><td class="n">22.8%</td><td class="n">620</td><td class="n">18.71</td><td class="n">151</td><td class="n">76.84</td></tr></tbody>
         </table>
       </div>
     </div>
