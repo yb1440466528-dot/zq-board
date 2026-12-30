@@ -375,7 +375,7 @@ tbody tr:hover { background: var(--fill-2); }
               <tbody id="pkgBody"></tbody>
             </table>
           </div>
-          <div class="pkfoot"><span id="pkgEnd"></span> ｜ 两周天数不同（上周 7 天 / 本周 5 天），消耗看「消耗(日均)」列</div>
+          <div class="pkfoot"><span id="pkgEnd"></span></div>
         </div>
       </section>
 
@@ -431,10 +431,10 @@ tbody tr:hover { background: var(--fill-2); }
     reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var RATE = { reg_rate: 1 };
-  var ARROW = { cost_day: 1, act_cost: 1, reg_cost: 1, key_cost: 1, reg_rate: 1 };
+  var ARROW = { cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1, reg_rate: 1 };
   var ORDER = {
-    0: ['reg_cost', 'cost_day', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
-    1: ['key_cost', 'cost_day', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
+    0: ['reg_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
+    1: ['key_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
   };
   var sel = document.getElementById('pkgSel');
   var goal = 0, os = 'all';
