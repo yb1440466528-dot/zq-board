@@ -115,6 +115,7 @@
   --teal: #00c3d0;
   --good-text: #0e7a3c;
   --bad-text: #c0392b;
+  --tip-bg: linear-gradient(135deg, rgba(255, 255, 255, .56), rgba(255, 255, 255, .30));
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 @media (prefers-color-scheme: dark) {
@@ -122,6 +123,7 @@
     --teal: #00d2e0;
     --good-text: #4cd964;
     --bad-text: #ff6961;
+    --tip-bg: linear-gradient(135deg, rgba(72, 72, 78, .58), rgba(44, 44, 48, .32));
   }
 }
 * { box-sizing: border-box; }
@@ -280,6 +282,22 @@ tbody tr:hover { background: var(--fill-2); }
 .btrack { height: 10px; border-radius: 5px; background: var(--fill-2); overflow: hidden; }
 .bfill { height: 100%; border-radius: 5px; background: var(--accent); }
 
+
+/* ---- 悬停提示框（磨砂玻璃） ---- */
+.tip { position: fixed; z-index: 60; pointer-events: none; min-width: 132px; max-width: 280px;
+  padding: 10px 12px; border-radius: 14px; font-size: .75rem; line-height: 1.5; color: var(--label);
+  background: var(--tip-bg);
+  -webkit-backdrop-filter: blur(20px) saturate(180%); backdrop-filter: blur(20px) saturate(180%);
+  border: .5px solid var(--glass-border);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .16), inset 0 1px 0 var(--glass-highlight); }
+.tip .tt-h { font-weight: 600; margin-bottom: 4px; }
+.tip .tt-r { display: flex; justify-content: space-between; gap: 18px; }
+.tip .tt-r span { color: var(--label-2); }
+.tip .tt-r b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.tip .tt-up { color: var(--bad-text); }
+.tip .tt-down { color: var(--good-text); }
+.vchg .arw { width: 12px; height: 12px; vertical-align: -1px; margin-right: 1px; }
+
 /* ---- 底部 tab bar（<900px） ---- */
 .tabbar { display: none; position: fixed; left: 50%; transform: translateX(-50%);
   bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: min(92%, 360px); z-index: 30;
@@ -333,7 +351,7 @@ tbody tr:hover { background: var(--fill-2); }
     <div class="content">
       <section class="view" id="view-acc">
         <div class="sec">本周概览</div>
-        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986</div><div class="drow"><span class="sub2">日均 11,397</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>4.9%</span></div><div class="drow"><span class="sub2">上周日均 10,865</span></div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div><div class="drow"><span class="sub2">日均 654</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.8%</span></div><div class="drow"><span class="sub2">上周日均 637</span></div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div><div class="drow"><span class="sub2">较上周</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.0%</span></div><div class="drow"><span class="sub2">上周 17.07 元</span></div></div><div class="stat"><div class="k">开局数</div><div class="v">702</div><div class="drow"><span class="sub2">日均 140</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>6.1%</span></div><div class="drow"><span class="sub2">上周日均 132</span></div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.18<small>元</small></div><div class="drow"><span class="sub2">较上周</span><span class="pill down"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1.2%</span></div><div class="drow"><span class="sub2">上周 82.13 元</span></div></div></div>
+        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986</div><div class="drow"><span class="sub2">日均 11,397</span><span class="pill up" data-tip="&lt;div class=&quot;tt-h&quot;&gt;总消耗 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;11,397&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;10,865&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-up&quot;&gt;上升 4.9%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>4.9%</span></div><div class="drow"><span class="sub2">上周日均 10,865</span></div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div><div class="drow"><span class="sub2">日均 654</span><span class="pill up" data-tip="&lt;div class=&quot;tt-h&quot;&gt;激活数 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;654&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;637&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-up&quot;&gt;上升 2.8%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>2.8%</span></div><div class="drow"><span class="sub2">上周日均 637</span></div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div><div class="drow"><span class="sub2">上周 17.07 元</span></div></div><div class="stat"><div class="k">开局数</div><div class="v">702</div><div class="drow"><span class="sub2">日均 140</span><span class="pill up" data-tip="&lt;div class=&quot;tt-h&quot;&gt;开局数 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;140&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;132&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-up&quot;&gt;上升 6.1%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>6.1%</span></div><div class="drow"><span class="sub2">上周日均 132</span></div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.18<small>元</small></div><div class="drow"><span class="sub2">较上周</span><span class="pill down" data-tip="&lt;div class=&quot;tt-h&quot;&gt;开局成本&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;81.18 元&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;82.13 元&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-down&quot;&gt;下降 1.2%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>1.2%</span></div><div class="drow"><span class="sub2">上周 82.13 元</span></div></div></div>
 
         <div class="sec">周汇总对比</div>
         <div class="card">
@@ -422,6 +440,46 @@ tbody tr:hover { background: var(--fill-2); }
   });
 })();
 </script>
+<div id="tip" class="tip" role="tooltip" hidden></div>
+<script>
+function arw(dir) {
+  var d = dir > 0 ? 'M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6' : 'M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6';
+  return '<svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="' + d +
+    '" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function tipHtml(title, cur, prev, chg, clss) {
+  return '<div class="tt-h">' + title + '</div>' +
+    '<div class="tt-r"><span>本周</span><b>' + cur + '</b></div>' +
+    '<div class="tt-r"><span>上周</span><b>' + prev + '</b></div>' +
+    '<div class="tt-r"><span>变化</span><b class="' + clss + '">' + chg + '</b></div>';
+}
+function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
+(function () {
+  var tip = document.getElementById('tip');
+  function show(el) {
+    var html = el.getAttribute('data-tip');
+    if (!html) return;
+    tip.innerHTML = html;
+    tip.hidden = false;
+    var r = el.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), innerWidth - tw - 8);
+    var y = r.top - th - 8;
+    if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + 'px';
+    tip.style.top = y + 'px';
+  }
+  function hide() { tip.hidden = true; }
+  document.addEventListener('pointerover', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el) show(el); else hide();
+  });
+  document.addEventListener('pointerout', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-tip]') : null;
+    if (el) hide();
+  });
+  window.addEventListener('scroll', hide, true);
+})();
+</script>
 <script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25","days":5},{"label":"12/14–12/20","end":"2026-12-20","days":7}],"packs":{"开局":[{"name":"全部人群包","rows":{"0|安卓":[25463.96,1493,309,150],"0|iOS":[23978.23,1214,285,186],"1|安卓":[27917.7,1637,313,146],"1|iOS":[27631.85,1702,365,282]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}],"完成四局":[{"name":"全部人群包","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}}]}};</script>
 <script>
 (function () {
@@ -431,7 +489,7 @@ tbody tr:hover { background: var(--fill-2); }
     reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var RATE = { reg_rate: 1 };
-  var ARROW = { cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1, reg_rate: 1 };
+  var ARROW = { reg_cost: 1, key_cost: 1, reg_rate: 1 };
   var ORDER = {
     0: ['reg_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
     1: ['key_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
@@ -475,7 +533,12 @@ tbody tr:hover { background: var(--fill-2); }
     if (ARROW[k] && base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
       if (Math.abs(d) < 0.05) h += '<span class="vchg flat">持平</span>';
-      else h += '<span class="vchg ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d).toFixed(1) + '%</span>';
+      else {
+        var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
+        var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
+        h += '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
+          arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
+      }
     }
     return h;
   }
@@ -532,7 +595,7 @@ tbody tr:hover { background: var(--fill-2); }
   var TITLE = { cost_day: '消耗(日均)', cost: '消耗', act: '激活数', act_cost: '激活成本',
     reg: '开局数', reg_cost: '开局成本', key: '完成四局', key_cost: '完成四局成本' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
-  var ARROW = { cost_day: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
+  var ARROW = { cost_day: 1, reg_cost: 1, key_cost: 1 };
   var COLS = ['cost_day', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'key', 'key_cost'];
   var os = 'all';
 
@@ -558,7 +621,12 @@ tbody tr:hover { background: var(--fill-2); }
     if (ARROW[k] && base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
       if (Math.abs(d) < 0.05) h += '<span class="vchg flat">持平</span>';
-      else h += '<span class="vchg ' + (d > 0 ? 'up' : 'down') + '">' + (d > 0 ? '↑' : '↓') + Math.abs(d).toFixed(1) + '%</span>';
+      else {
+        var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
+        var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
+        h += '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
+          arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
+      }
     }
     return h;
   }
