@@ -159,7 +159,7 @@ h1 { margin: 0; }
 .toolbar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between;
   gap: 12px; min-height: 52px; padding: 8px 20px; border: 0; border-bottom: .5px solid var(--separator); box-shadow: none; }
 .tb-title { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -.015em; }
-.tb-meta { font-size: .8125rem; color: var(--label-2); text-align: right; }
+.tb-meta { font-size: .8125rem; color: var(--label-2); text-align: right; display: flex; gap: 8px; align-items: center; }
 .content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 6px 20px 56px; }
 
 /* ---- 分组标题 ---- */
@@ -172,12 +172,24 @@ h1 { margin: 0; }
 
 /* ---- 指标卡 ---- */
 .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-.stat { background: var(--bg-cell); border-radius: 22px; padding: 14px 16px 13px; }
+.stat { background: var(--bg-cell); border-radius: 22px; padding: 16px 16px 14px; }
 .stat .k { font-size: .8125rem; color: var(--label-2); }
-.stat .v { font-size: 1.75rem; line-height: 2.125rem; font-weight: 700; letter-spacing: -.02em;
-  margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat .v { font-size: 1.875rem; line-height: 2.25rem; font-weight: 700; letter-spacing: -.025em;
+  margin-top: 4px; font-variant-numeric: tabular-nums; }
 .stat .v small { font-size: .8125rem; font-weight: 400; color: var(--label-2); margin-left: 4px; letter-spacing: 0; }
-.stat .m { margin-top: 4px; font-size: .75rem; line-height: 1.45; color: var(--label-2); }
+.stat .drow { margin-top: 8px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.stat .drow + .drow { margin-top: 2px; }
+.stat .sub2 { font-size: .75rem; color: var(--label-2); }
+.pill { display: inline-flex; align-items: center; gap: 2px; padding: 2px 8px 2px 6px; border-radius: 999px;
+  font-size: .75rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pill.up { color: var(--bad-text); background: color-mix(in srgb, var(--bad-text) 12%, transparent); }
+.pill.down { color: var(--good-text); background: color-mix(in srgb, var(--good-text) 12%, transparent); }
+.pill.flat { color: var(--label-2); background: var(--fill-2); }
+.pill .arw { width: 12px; height: 12px; margin-right: 0; vertical-align: 0; }
+.chip { display: inline-flex; align-items: center; font-size: .75rem; padding: 4px 10px; border-radius: 999px;
+  background: var(--fill-2); color: var(--label); white-space: nowrap; }
+.chip.ghost { background: transparent; color: var(--label-2); box-shadow: inset 0 0 0 .5px var(--separator); }
+.tb-meta { display: flex; gap: 8px; align-items: center; }
 
 /* ---- 圆角分组列表 ---- */
 .group { background: var(--bg-cell); border-radius: 22px; overflow: hidden; }
@@ -232,7 +244,11 @@ tbody tr:hover { background: var(--fill-2); }
 .pklegend .up { color: var(--bad-text); font-weight: 600; }
 .pklegend .down { color: var(--good-text); font-weight: 600; }
 .pkwrap { border-radius: 14px; overflow-x: auto; }
-.pktable th, .pktable td { padding: 8px 12px; }
+.pktable th, .pktable td { padding: 8px 12px; text-align: right; }
+.pktable th.when, .pktable td.when, .pktable th.sys, .pktable td.sys { text-align: left; }
+.pktable th:first-child, .pktable td:first-child { padding-left: 16px; }
+.pktable tr.total td { font-weight: 600; }
+.pktable td.lt, .pktable th.lt { text-align: left; }
 .pktable td.when { white-space: nowrap; font-weight: 600; vertical-align: middle; }
 .pktable th.sys, .pktable td.sys { text-align: left; white-space: nowrap; }
 .pktable th.key, .pktable td.key { background: var(--fill-2); }
@@ -311,13 +327,13 @@ tbody tr:hover { background: var(--fill-2); }
   <div class="main">
     <header class="toolbar glass">
       <h1 class="tb-title">巨量 zq 数据</h1>
-      <div class="tb-meta">本周 2026-12-21 ~ 12-25（5天） ｜ 上周 2026-12-14 ~ 12-20（7天）</div>
+      <div class="tb-meta"><span class="chip">本周 2026-12-21 ~ 12-25 · 5 天</span><span class="chip ghost">上周 2026-12-14 ~ 12-20 · 7 天</span></div>
     </header>
 
     <div class="content">
       <section class="view" id="view-acc">
         <div class="sec">本周概览</div>
-        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986<small>元</small></div><div class="m"><span class="chg good"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>4.9%</span> 日均 11,397 ｜ 上周 10,865</div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div><div class="m"><span class="chg good"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.8%</span> 日均 654 ｜ 上周 637</div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div><div class="m"><span class="chg bad"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.0%</span> 上周 17.07 元</div></div><div class="stat"><div class="k">开局数</div><div class="v">702</div><div class="m"><span class="chg good"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>6.1%</span> 日均 140 ｜ 上周 132</div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.18<small>元</small></div><div class="m"><span class="chg good"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1.2%</span> 上周 82.13 元</div></div></div>
+        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986</div><div class="drow"><span class="sub2">日均 11,397</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>4.9%</span></div><div class="drow"><span class="sub2">上周日均 10,865</span></div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div><div class="drow"><span class="sub2">日均 654</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.8%</span></div><div class="drow"><span class="sub2">上周日均 637</span></div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div><div class="drow"><span class="sub2">较上周</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>2.0%</span></div><div class="drow"><span class="sub2">上周 17.07 元</span></div></div><div class="stat"><div class="k">开局数</div><div class="v">702</div><div class="drow"><span class="sub2">日均 140</span><span class="pill up"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 10.4V2.4M2.4 5.8L6 2.2l3.6 3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>6.1%</span></div><div class="drow"><span class="sub2">上周日均 132</span></div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.18<small>元</small></div><div class="drow"><span class="sub2">较上周</span><span class="pill down"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>1.2%</span></div><div class="drow"><span class="sub2">上周 82.13 元</span></div></div></div>
 
         <div class="sec">周汇总对比</div>
         <div class="card">
@@ -359,13 +375,13 @@ tbody tr:hover { background: var(--fill-2); }
               <tbody id="pkgBody"></tbody>
             </table>
           </div>
-          <div class="pkfoot"><span id="pkgEnd"></span></div>
+          <div class="pkfoot"><span id="pkgEnd"></span> ｜ 两周天数不同（上周 7 天 / 本周 5 天），消耗看「消耗(日均)」列</div>
         </div>
       </section>
 
       <section class="view" id="view-mat" hidden>
         <div class="sec">本周素材概览</div>
-        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986<small>元</small></div><div class="m">184 个素材</div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div><div class="m"></div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div><div class="m"></div></div><div class="stat"><div class="k">开局数</div><div class="v">701</div><div class="m"></div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.29<small>元</small></div><div class="m"></div></div></div>
+        <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">56,986<small>元</small></div><div class="drow"><span class="sub2">184 个有消耗素材</span></div></div><div class="stat"><div class="k">激活数</div><div class="v">3,272</div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.42<small>元</small></div></div><div class="stat"><div class="k">开局数</div><div class="v">701</div></div><div class="stat"><div class="k">开局成本</div><div class="v">81.29<small>元</small></div></div></div>
 
         <div class="sec">素材类型</div>
         <div class="card">
@@ -373,16 +389,16 @@ tbody tr:hover { background: var(--fill-2); }
             <div class="donut"><svg viewBox="0 0 168 168" width="168" height="168"><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--fill-2)" stroke-width="22"/><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--accent)" stroke-width="22" stroke-dasharray="355.04 103.63" stroke-dashoffset="-0.00" transform="rotate(-90 84.0 84.0)"><title>视频 44,421 元 · 78.0%</title></circle><circle cx="84.0" cy="84.0" r="73.00" fill="none" style="stroke:var(--teal)" stroke-width="22" stroke-dasharray="98.63 360.04" stroke-dashoffset="-357.54" transform="rotate(-90 84.0 84.0)"><title>图文 12,565 元 · 22.0%</title></circle></svg><div class="ctr"><b>78%</b><span>视频消耗</span></div></div>
             <div>
               <div><div class="lg"><span class="dot" style="background:var(--accent)"></span><span class="lgn">视频</span><span class="lgv">44,421</span><span class="lgp">78.0%</span></div><div class="lg"><span class="dot" style="background:var(--teal)"></span><span class="lgn">图文</span><span class="lgv">12,565</span><span class="lgp">22.0%</span></div></div>
-              <div class="tablecard" style="border-radius:0;margin-top:8px"><table><thead><tr><th>类型</th><th>素材</th><th>消耗(元)</th><th>占比</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td><span class="dot" style="background:var(--accent)"></span>视频</td><td class="n">130</td><td class="n">44,421</td><td class="n">78.0%</td><td class="n">2,572</td><td class="n">17.27</td><td class="n">523</td><td class="n">84.93</td></tr><tr><td><span class="dot" style="background:var(--teal)"></span>图文</td><td class="n">54</td><td class="n">12,565</td><td class="n">22.0%</td><td class="n">700</td><td class="n">17.95</td><td class="n">178</td><td class="n">70.59</td></tr></tbody></table></div>
+              <div class="tablecard" style="border-radius:0;margin-top:8px"><table class="pktable"><thead><tr><th>类型</th><th>素材</th><th>消耗(元)</th><th>占比</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td><span class="dot" style="background:var(--accent)"></span>视频</td><td class="n">130</td><td class="n">44,421</td><td class="n">78.0%</td><td class="n">2,572</td><td class="n">17.27</td><td class="n">523</td><td class="n">84.93</td></tr><tr><td><span class="dot" style="background:var(--teal)"></span>图文</td><td class="n">54</td><td class="n">12,565</td><td class="n">22.0%</td><td class="n">700</td><td class="n">17.95</td><td class="n">178</td><td class="n">70.59</td></tr></tbody></table></div>
             </div>
           </div>
         </div>
 
         <div class="sec">素材方向</div>
-        <div class="tablecard"><table><thead><tr><th>方向</th><th>素材</th><th></th><th>消耗(元)</th><th>占比</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td class="an">AI素材</td><td class="n dmut">99</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:100.0%"></div></div></td><td class="n"><b>35,629</b></td><td class="n dmut">62.5%</td><td class="n">2,073</td><td class="n">17.19</td><td class="n">410</td><td class="n">86.90</td></tr><tr><td class="an">真人</td><td class="n dmut">24</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:18.8%"></div></div></td><td class="n"><b>6,700</b></td><td class="n dmut">11.8%</td><td class="n">363</td><td class="n">18.46</td><td class="n">89</td><td class="n">75.29</td></tr><tr><td class="an">动画</td><td class="n dmut">16</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:16.2%"></div></div></td><td class="n"><b>5,779</b></td><td class="n dmut">10.1%</td><td class="n">310</td><td class="n">18.64</td><td class="n">67</td><td class="n">86.25</td></tr><tr><td class="an">聊天记录</td><td class="n dmut">15</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:13.3%"></div></div></td><td class="n"><b>4,733</b></td><td class="n dmut">8.3%</td><td class="n">365</td><td class="n">12.97</td><td class="n">81</td><td class="n">58.43</td></tr><tr><td class="an">网络素材</td><td class="n dmut">6</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:7.5%"></div></div></td><td class="n"><b>2,672</b></td><td class="n dmut">4.7%</td><td class="n">93</td><td class="n">28.73</td><td class="n">30</td><td class="n">89.07</td></tr></tbody></table></div>
+        <div class="tablecard"><table class="pktable"><thead><tr><th>方向</th><th>素材</th><th></th><th>消耗(元)</th><th>占比</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td class="an">AI素材</td><td class="n dmut">99</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:100.0%"></div></div></td><td class="n"><b>35,629</b></td><td class="n dmut">62.5%</td><td class="n">2,073</td><td class="n">17.19</td><td class="n">410</td><td class="n">86.90</td></tr><tr><td class="an">真人</td><td class="n dmut">24</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:18.8%"></div></div></td><td class="n"><b>6,700</b></td><td class="n dmut">11.8%</td><td class="n">363</td><td class="n">18.46</td><td class="n">89</td><td class="n">75.29</td></tr><tr><td class="an">动画</td><td class="n dmut">16</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:16.2%"></div></div></td><td class="n"><b>5,779</b></td><td class="n dmut">10.1%</td><td class="n">310</td><td class="n">18.64</td><td class="n">67</td><td class="n">86.25</td></tr><tr><td class="an">聊天记录</td><td class="n dmut">15</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:13.3%"></div></div></td><td class="n"><b>4,733</b></td><td class="n dmut">8.3%</td><td class="n">365</td><td class="n">12.97</td><td class="n">81</td><td class="n">58.43</td></tr><tr><td class="an">网络素材</td><td class="n dmut">6</td><td class="barcol"><div class="btrack"><div class="bfill" style="width:7.5%"></div></div></td><td class="n"><b>2,672</b></td><td class="n dmut">4.7%</td><td class="n">93</td><td class="n">28.73</td><td class="n">30</td><td class="n">89.07</td></tr></tbody></table></div>
 
         <div class="sec">TOP 12 素材</div>
-        <div class="tablecard"><table><thead><tr><th>#</th><th>素材名称</th><th>类型</th><th>方向</th><th>消耗(元)</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td class="idx">1</td><td class="nm" title="推送视频_狼人杀-V1270-AI素材-网络热梗-多角色-你是预言家-fxl-20261016.mp4">推送视频_狼人杀-V1270-AI素材-网络热梗-多角色-你是预言家-fxl-20261016.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">4,791</td><td class="n">283</td><td class="n">16.93</td><td class="n">69</td><td class="n">69.43</td></tr><tr><td class="idx">2</td><td class="nm" title="狼人杀-p0658-聊天记录-网络热梗,吐槽--吃醋男聊天记录-cmy-20260610">狼人杀-p0658-聊天记录-网络热梗,吐槽--吃醋男聊天记录-cmy-20260610</td><td><span class="tag t-图文">图文</span></td><td><span class="tag">聊天记录</span></td><td class="n">4,053</td><td class="n">342</td><td class="n">11.85</td><td class="n">74</td><td class="n">54.77</td></tr><tr><td class="idx">3</td><td class="nm" title="狼人杀-V1346-AI素材-网络热梗-多角色-小蓝姐姐热梗-zhp-20261126.mp4">狼人杀-V1346-AI素材-网络热梗-多角色-小蓝姐姐热梗-zhp-20261126.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">3,501</td><td class="n">215</td><td class="n">16.28</td><td class="n">46</td><td class="n">76.11</td></tr><tr><td class="idx">4</td><td class="nm" title="狼人杀-V1376-AI素材-网络热梗,悲惨系-预言家-没有一个人要吗-Lw-20261211.mp4">狼人杀-V1376-AI素材-网络热梗,悲惨系-预言家-没有一个人要吗-Lw-20261211.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">3,226</td><td class="n">140</td><td class="n">23.04</td><td class="n">39</td><td class="n">82.71</td></tr><tr><td class="idx">5</td><td class="nm" title="狼人杀-V1382-动画-忘本系-女巫-女巫嘛开心最重要-Lw-20261215.mp4">狼人杀-V1382-动画-忘本系-女巫-女巫嘛开心最重要-Lw-20261215.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">动画</span></td><td class="n">2,790</td><td class="n">52</td><td class="n">53.66</td><td class="n">16</td><td class="n">174.38</td></tr><tr><td class="idx">6</td><td class="nm" title="狼人杀-p0717-真人,游戏截图-秀颜值,情感--不该出现在我的18岁-sy-20260626">狼人杀-p0717-真人,游戏截图-秀颜值,情感--不该出现在我的18岁-sy-20260626</td><td><span class="tag t-图文">图文</span></td><td><span class="tag">真人</span></td><td class="n">2,579</td><td class="n">146</td><td class="n">17.67</td><td class="n">33</td><td class="n">78.16</td></tr><tr><td class="idx">7</td><td class="nm" title="狼人杀-V1373-AI素材-网络热梗-预言家-1270迭代文案结构-zhp-20261211.mp4">狼人杀-V1373-AI素材-网络热梗-预言家-1270迭代文案结构-zhp-20261211.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">2,561</td><td class="n">102</td><td class="n">25.11</td><td class="n">28</td><td class="n">91.46</td></tr><tr><td class="idx">8</td><td class="nm" title="推送视频_狼人杀-V1283-AI素材-网络热梗,歌舞-多角色-预言家表演玉芬-zhp-20261020.mp4">推送视频_狼人杀-V1283-AI素材-网络热梗,歌舞-多角色-预言家表演玉芬-zhp-20261020.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">2,185</td><td class="n">148</td><td class="n">14.77</td><td class="n">17</td><td class="n">128.54</td></tr><tr><td class="idx">9</td><td class="nm" title="狼人杀-V1377-真人实拍-网络热梗--和闺蜜直接通透了-fxl-.mp4">狼人杀-V1377-真人实拍-网络热梗--和闺蜜直接通透了-fxl-.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">真人</span></td><td class="n">1,951</td><td class="n">103</td><td class="n">18.95</td><td class="n">28</td><td class="n">69.69</td></tr><tr><td class="idx">10</td><td class="nm" title="狼人杀-p0663-网络素材,竞品模仿-玩法攻略--新手角色话术-sy-20260609">狼人杀-p0663-网络素材,竞品模仿-玩法攻略--新手角色话术-sy-20260609</td><td><span class="tag t-图文">图文</span></td><td><span class="tag">网络素材</span></td><td class="n">1,834</td><td class="n">63</td><td class="n">29.10</td><td class="n">23</td><td class="n">79.72</td></tr><tr><td class="idx">11</td><td class="nm" title="狼人杀-V1328-AI素材-人设强化-预言家-只要女巫身份的预言家-JZH-20261117.mp4">狼人杀-V1328-AI素材-人设强化-预言家-只要女巫身份的预言家-JZH-20261117.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">1,760</td><td class="n">101</td><td class="n">17.42</td><td class="n">21</td><td class="n">83.80</td></tr><tr><td class="idx">12</td><td class="nm" title="推送视频_狼人杀-V1292-AI素材-网络热梗,人设强化-多角色-预言家神之八秒-fxl-20261022.mp4">推送视频_狼人杀-V1292-AI素材-网络热梗,人设强化-多角色-预言家神之八秒-fxl-20261022.mp4</td><td><span class="tag t-视频">视频</span></td><td><span class="tag">AI素材</span></td><td class="n">1,456</td><td class="n">97</td><td class="n">15.01</td><td class="n">12</td><td class="n">121.35</td></tr></tbody></table></div>
+        <div class="tablecard"><table class="pktable"><thead><tr><th>#</th><th>素材名称</th><th>类型</th><th>方向</th><th>消耗(元)</th><th>激活</th><th>激活成本(元)</th><th>开局</th><th>开局成本(元)</th></tr></thead><tbody><tr><td class="idx">1</td><td class="nm lt" title="推送视频_狼人杀-V1270-AI素材-网络热梗-多角色-你是预言家-fxl-20261016.mp4">推送视频_狼人杀-V1270-AI素材-网络热梗-多角色-你是预言家-fxl-20261016.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">4,791</td><td class="n">283</td><td class="n">16.93</td><td class="n">69</td><td class="n">69.43</td></tr><tr><td class="idx">2</td><td class="nm lt" title="狼人杀-p0658-聊天记录-网络热梗,吐槽--吃醋男聊天记录-cmy-20260610">狼人杀-p0658-聊天记录-网络热梗,吐槽--吃醋男聊天记录-cmy-20260610</td><td class="lt"><span class="tag t-图文">图文</span></td><td class="lt"><span class="tag">聊天记录</span></td><td class="n">4,053</td><td class="n">342</td><td class="n">11.85</td><td class="n">74</td><td class="n">54.77</td></tr><tr><td class="idx">3</td><td class="nm lt" title="狼人杀-V1346-AI素材-网络热梗-多角色-小蓝姐姐热梗-zhp-20261126.mp4">狼人杀-V1346-AI素材-网络热梗-多角色-小蓝姐姐热梗-zhp-20261126.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">3,501</td><td class="n">215</td><td class="n">16.28</td><td class="n">46</td><td class="n">76.11</td></tr><tr><td class="idx">4</td><td class="nm lt" title="狼人杀-V1376-AI素材-网络热梗,悲惨系-预言家-没有一个人要吗-Lw-20261211.mp4">狼人杀-V1376-AI素材-网络热梗,悲惨系-预言家-没有一个人要吗-Lw-20261211.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">3,226</td><td class="n">140</td><td class="n">23.04</td><td class="n">39</td><td class="n">82.71</td></tr><tr><td class="idx">5</td><td class="nm lt" title="狼人杀-V1382-动画-忘本系-女巫-女巫嘛开心最重要-Lw-20261215.mp4">狼人杀-V1382-动画-忘本系-女巫-女巫嘛开心最重要-Lw-20261215.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">动画</span></td><td class="n">2,790</td><td class="n">52</td><td class="n">53.66</td><td class="n">16</td><td class="n">174.38</td></tr><tr><td class="idx">6</td><td class="nm lt" title="狼人杀-p0717-真人,游戏截图-秀颜值,情感--不该出现在我的18岁-sy-20260626">狼人杀-p0717-真人,游戏截图-秀颜值,情感--不该出现在我的18岁-sy-20260626</td><td class="lt"><span class="tag t-图文">图文</span></td><td class="lt"><span class="tag">真人</span></td><td class="n">2,579</td><td class="n">146</td><td class="n">17.67</td><td class="n">33</td><td class="n">78.16</td></tr><tr><td class="idx">7</td><td class="nm lt" title="狼人杀-V1373-AI素材-网络热梗-预言家-1270迭代文案结构-zhp-20261211.mp4">狼人杀-V1373-AI素材-网络热梗-预言家-1270迭代文案结构-zhp-20261211.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">2,561</td><td class="n">102</td><td class="n">25.11</td><td class="n">28</td><td class="n">91.46</td></tr><tr><td class="idx">8</td><td class="nm lt" title="推送视频_狼人杀-V1283-AI素材-网络热梗,歌舞-多角色-预言家表演玉芬-zhp-20261020.mp4">推送视频_狼人杀-V1283-AI素材-网络热梗,歌舞-多角色-预言家表演玉芬-zhp-20261020.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">2,185</td><td class="n">148</td><td class="n">14.77</td><td class="n">17</td><td class="n">128.54</td></tr><tr><td class="idx">9</td><td class="nm lt" title="狼人杀-V1377-真人实拍-网络热梗--和闺蜜直接通透了-fxl-.mp4">狼人杀-V1377-真人实拍-网络热梗--和闺蜜直接通透了-fxl-.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">真人</span></td><td class="n">1,951</td><td class="n">103</td><td class="n">18.95</td><td class="n">28</td><td class="n">69.69</td></tr><tr><td class="idx">10</td><td class="nm lt" title="狼人杀-p0663-网络素材,竞品模仿-玩法攻略--新手角色话术-sy-20260609">狼人杀-p0663-网络素材,竞品模仿-玩法攻略--新手角色话术-sy-20260609</td><td class="lt"><span class="tag t-图文">图文</span></td><td class="lt"><span class="tag">网络素材</span></td><td class="n">1,834</td><td class="n">63</td><td class="n">29.10</td><td class="n">23</td><td class="n">79.72</td></tr><tr><td class="idx">11</td><td class="nm lt" title="狼人杀-V1328-AI素材-人设强化-预言家-只要女巫身份的预言家-JZH-20261117.mp4">狼人杀-V1328-AI素材-人设强化-预言家-只要女巫身份的预言家-JZH-20261117.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">1,760</td><td class="n">101</td><td class="n">17.42</td><td class="n">21</td><td class="n">83.80</td></tr><tr><td class="idx">12</td><td class="nm lt" title="推送视频_狼人杀-V1292-AI素材-网络热梗,人设强化-多角色-预言家神之八秒-fxl-20261022.mp4">推送视频_狼人杀-V1292-AI素材-网络热梗,人设强化-多角色-预言家神之八秒-fxl-20261022.mp4</td><td class="lt"><span class="tag t-视频">视频</span></td><td class="lt"><span class="tag">AI素材</span></td><td class="n">1,456</td><td class="n">97</td><td class="n">15.01</td><td class="n">12</td><td class="n">121.35</td></tr></tbody></table></div>
       </section>
     </div>
   </div>
@@ -406,18 +422,18 @@ tbody tr:hover { background: var(--fill-2); }
   });
 })();
 </script>
-<script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25"},{"label":"12/14–12/20","end":"2026-12-20"}],"packs":[{"name":"全部人群包","rows":{"0|安卓":[30290.11,1715,351,173],"0|iOS":[26695.8,1557,351,234],"1|安卓":[34807.67,2007,402,200],"1|iOS":[41245.44,2449,524,399]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,43,24],"0|iOS":[2717.57,343,66,50],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,164,120]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}]};</script>
+<script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25","days":5},{"label":"12/14–12/20","end":"2026-12-20","days":7}],"packs":[{"name":"全部人群包","rows":{"0|安卓":[30290.11,1715,351,173],"0|iOS":[26695.8,1557,351,234],"1|安卓":[34807.67,2007,402,200],"1|iOS":[41245.44,2449,524,399]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,43,24],"0|iOS":[2717.57,343,66,50],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,164,120]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}]};</script>
 <script>
 (function () {
   var P = PKG.periods, PACKS = PKG.packs;
-  var TITLE = { cost: '消耗', act: '激活数', act_cost: '激活成本', reg: '开局数',
+  var TITLE = { cost_day: '消耗(日均)', cost: '消耗', act: '激活数', act_cost: '激活成本', reg: '开局数',
     reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本' };
-  var MONEY = { cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
+  var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var RATE = { reg_rate: 1 };
-  var ARROW = { cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1, reg_rate: 1 };
+  var ARROW = { cost_day: 1, act_cost: 1, reg_cost: 1, key_cost: 1, reg_rate: 1 };
   var ORDER = {
-    0: ['reg_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
-    1: ['key_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
+    0: ['reg_cost', 'cost_day', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
+    1: ['key_cost', 'cost_day', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
   };
   var sel = document.getElementById('pkgSel');
   PACKS.forEach(function (p, i) {
@@ -427,9 +443,9 @@ tbody tr:hover { background: var(--fill-2); }
   });
   var goal = 0, os = 'all';
 
-  function vals(r) {
+  function vals(r, days) {
     var cost = r[0], act = r[1], reg = r[2], key = r[3];
-    return { cost: cost, act: act, reg: reg, key: key,
+    return { cost_day: cost / (days || 1), cost: cost, act: act, reg: reg, key: key,
       act_cost: act ? cost / act : null,
       reg_cost: reg ? cost / reg : null,
       key_cost: key ? cost / key : null,
@@ -450,20 +466,25 @@ tbody tr:hover { background: var(--fill-2); }
     }
     return h;
   }
+  function rawRow(pack, pi, nm) {
+    if (nm !== '双端') return pack.rows[pi + '|' + nm] || [0, 0, 0, 0];
+    var a = pack.rows[pi + '|安卓'] || [0, 0, 0, 0], b = pack.rows[pi + '|iOS'] || [0, 0, 0, 0];
+    return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
+  }
   function render() {
     var pack = PACKS[+sel.value] || PACKS[0];
     var cols = ORDER[goal];
-    var oss = os === 'all' ? ['安卓', 'iOS'] : [os];
+    var oss = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
     var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
       cols.map(function (k, i) { return '<th class="' + (i === 0 ? 'key' : '') + '">' + TITLE[k] + '</th>'; }).join('') + '</tr>';
     var body = '';
     P.forEach(function (per, pi) {
       oss.forEach(function (pf, j) {
-        var cur = vals(pack.rows[pi + '|' + pf] || [0, 0, 0, 0]);
-        var prev = pi + 1 < P.length ? vals(pack.rows[(pi + 1) + '|' + pf] || [0, 0, 0, 0]) : null;
-        body += '<tr class="' + (pi === 0 ? 'latest' : '') + '">';
+        var cur = vals(rawRow(pack, pi, pf), per.days);
+        var prev = pi + 1 < P.length ? vals(rawRow(pack, pi + 1, pf), P[pi + 1].days) : null;
+        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (pf === '双端' ? 'total' : '') + '">';
         if (j === 0) body += '<td class="when" rowspan="' + oss.length + '">' + per.label + '</td>';
-        body += '<td class="sys"><i class="osdot ' + (pf === 'iOS' ? 'ios' : 'and') + '"></i>' + pf + '</td>';
+        body += '<td class="sys"><i class="osdot ' + (pf === '双端' ? 'both' : pf === 'iOS' ? 'ios' : 'and') + '"></i>' + pf + '</td>';
         cols.forEach(function (k, i) {
           body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null) + '</td>';
         });
@@ -540,7 +561,7 @@ tbody tr:hover { background: var(--fill-2); }
         var cur = vals(nm === '双端' ? rawTotal(pi) : raw(pi, nm), per.days);
         var prev = pi + 1 < P.length
           ? vals(nm === '双端' ? rawTotal(pi + 1) : raw(pi + 1, nm), P[pi + 1].days) : null;
-        body += '<tr class="' + (pi === 0 ? 'latest' : '') + '">';
+        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (nm === '双端' ? 'total' : '') + '">';
         if (j === 0) body += '<td class="when" rowspan="' + list.length + '">' + per.label + '</td>';
         body += '<td class="sys"><i class="osdot ' + cls(nm) + '"></i>' + nm + '</td>';
         COLS.forEach(function (k, i) {
