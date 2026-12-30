@@ -245,7 +245,11 @@ tbody tr:hover { background: var(--fill-2); }
 .pklegend { margin-left: auto; display: flex; gap: 10px; font-size: .75rem; color: var(--label-2); }
 .pklegend .up { color: var(--bad-text); font-weight: 600; }
 .pklegend .down { color: var(--good-text); font-weight: 600; }
-.pkwrap { border-radius: 14px; overflow-x: auto; }
+.pkwrap { border-radius: 14px; overflow-x: auto; box-shadow: inset 0 0 0 1px var(--separator); }
+.pktable thead th { background: var(--fill-2); border-bottom: 1px solid var(--separator); }
+.pktable td { border-bottom: .5px solid var(--separator); }
+.pktable tr.weeksep td { border-top: 1px solid var(--separator); }
+.tablecard { box-shadow: inset 0 0 0 1px var(--separator); }
 .pktable th, .pktable td { padding: 8px 12px; text-align: right; }
 .pktable th.when, .pktable td.when, .pktable th.sys, .pktable td.sys { text-align: left; }
 .pktable th:first-child, .pktable td:first-child { padding-left: 16px; }
@@ -499,14 +503,16 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
 
   function fillPacks() {
     var packs = BYGOAL[GOALS[goal]] || [];
-    var keep = sel.value;
+    var want = sel.selectedIndex >= 0 ? sel.options[sel.selectedIndex].textContent : '全部人群包';
     sel.innerHTML = '';
     packs.forEach(function (p, i) {
       var o = document.createElement('option');
       o.value = String(i); o.textContent = p.name;
       sel.appendChild(o);
     });
-    sel.value = (keep && +keep < packs.length) ? keep : '0';
+    var idx = -1;
+    for (var i = 0; i < packs.length; i++) { if (packs[i].name === want) { idx = i; break; } }
+    sel.value = String(idx >= 0 ? idx : 0);
   }
 
   function rawRow(pack, pi, nm) {
@@ -555,7 +561,7 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
       oss.forEach(function (pf, j) {
         var cur = vals(rawRow(pack, pi, pf), per.days);
         var prev = pi + 1 < P.length ? vals(rawRow(pack, pi + 1, pf), P[pi + 1].days) : null;
-        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (pf === '双端' ? 'total' : '') + '">';
+        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (pf === '双端' ? 'total ' : '') + (j === 0 && pi > 0 ? 'weeksep' : '') + '">';
         if (j === 0) body += '<td class="when" rowspan="' + oss.length + '">' + per.label + '</td>';
         body += '<td class="sys"><i class="osdot ' + (pf === '双端' ? 'both' : pf === 'iOS' ? 'ios' : 'and') + '"></i>' + pf + '</td>';
         cols.forEach(function (k, i) {
@@ -641,7 +647,7 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
         var cur = vals(nm === '双端' ? rawTotal(pi) : raw(pi, nm), per.days);
         var prev = pi + 1 < P.length
           ? vals(nm === '双端' ? rawTotal(pi + 1) : raw(pi + 1, nm), P[pi + 1].days) : null;
-        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (nm === '双端' ? 'total' : '') + '">';
+        body += '<tr class="' + (pi === 0 ? 'latest ' : '') + (nm === '双端' ? 'total ' : '') + (j === 0 && pi > 0 ? 'weeksep' : '') + '">';
         if (j === 0) body += '<td class="when" rowspan="' + list.length + '">' + per.label + '</td>';
         body += '<td class="sys"><i class="osdot ' + cls(nm) + '"></i>' + nm + '</td>';
         COLS.forEach(function (k, i) {
