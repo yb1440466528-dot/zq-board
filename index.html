@@ -268,7 +268,9 @@ tbody tr:hover { background: var(--fill-2); }
 .osb.both { background: var(--fill-2); color: var(--label-2); }
 .osb.and { background: color-mix(in srgb, var(--good-text) 13%, transparent); color: var(--good-text); }
 .osb.ios { background: color-mix(in srgb, var(--accent-text) 13%, transparent); color: var(--accent-text); }
-.vchg { display: block; margin-top: 1px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
+.cellin { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; }
+.cellin .num { flex: none; }
+.vchg { flex: none; width: 54px; text-align: left; font-size: .75rem; font-weight: 600; white-space: nowrap; }
 .vchg.up { color: var(--bad-text); }
 .vchg.down { color: var(--good-text); }
 .vchg.flat { color: var(--label-2); }
@@ -536,18 +538,20 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     return Math.round(v).toLocaleString('zh-CN');
   }
   function cell(k, cur, base) {
-    var h = '<span class="num">' + fmt(k, cur) + '</span>';
-    if (ARROW[k] && base != null && base > 0 && cur != null) {
+    var num = '<span class="num">' + fmt(k, cur) + '</span>';
+    if (!ARROW[k]) return num;
+    var chg = '<span class="vchg"></span>';
+    if (base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
-      if (Math.abs(d) < 0.05) h += '<span class="vchg flat">持平</span>';
+      if (Math.abs(d) < 0.05) chg = '<span class="vchg flat">持平</span>';
       else {
         var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
         var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
-        h += '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
+        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
           arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
       }
     }
-    return h;
+    return '<span class="cellin">' + num + chg + '</span>';
   }
   function render() {
     var packs = BYGOAL[GOALS[goal]] || [];
@@ -623,18 +627,20 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     return Math.round(v).toLocaleString('zh-CN');
   }
   function cell(k, cur, base) {
-    var h = '<span class="num">' + fmt(k, cur) + '</span>';
-    if (ARROW[k] && base != null && base > 0 && cur != null) {
+    var num = '<span class="num">' + fmt(k, cur) + '</span>';
+    if (!ARROW[k]) return num;
+    var chg = '<span class="vchg"></span>';
+    if (base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
-      if (Math.abs(d) < 0.05) h += '<span class="vchg flat">持平</span>';
+      if (Math.abs(d) < 0.05) chg = '<span class="vchg flat">持平</span>';
       else {
         var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
         var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
-        h += '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
+        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
           arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
       }
     }
-    return h;
+    return '<span class="cellin">' + num + chg + '</span>';
   }
   function render() {
     var list = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
