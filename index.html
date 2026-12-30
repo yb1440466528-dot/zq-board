@@ -422,10 +422,11 @@ tbody tr:hover { background: var(--fill-2); }
   });
 })();
 </script>
-<script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25","days":5},{"label":"12/14–12/20","end":"2026-12-20","days":7}],"packs":[{"name":"全部人群包","rows":{"0|安卓":[30290.11,1715,351,173],"0|iOS":[26695.8,1557,351,234],"1|安卓":[34807.67,2007,402,200],"1|iOS":[41245.44,2449,524,399]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,43,24],"0|iOS":[2717.57,343,66,50],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,164,120]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}]};</script>
+<script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25","days":5},{"label":"12/14–12/20","end":"2026-12-20","days":7}],"packs":{"开局":[{"name":"全部人群包","rows":{"0|安卓":[25463.96,1493,309,150],"0|iOS":[23978.23,1214,285,186],"1|安卓":[27917.7,1637,313,146],"1|iOS":[27631.85,1702,365,282]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}],"完成四局":[{"name":"全部人群包","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}}]}};</script>
 <script>
 (function () {
-  var P = PKG.periods, PACKS = PKG.packs;
+  var P = PKG.periods, BYGOAL = PKG.packs;
+  var GOALS = ['开局', '完成四局'];
   var TITLE = { cost_day: '消耗(日均)', cost: '消耗', act: '激活数', act_cost: '激活成本', reg: '开局数',
     reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
@@ -436,13 +437,25 @@ tbody tr:hover { background: var(--fill-2); }
     1: ['key_cost', 'cost_day', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
   };
   var sel = document.getElementById('pkgSel');
-  PACKS.forEach(function (p, i) {
-    var o = document.createElement('option');
-    o.value = String(i); o.textContent = p.name;
-    sel.appendChild(o);
-  });
   var goal = 0, os = 'all';
 
+  function fillPacks() {
+    var packs = BYGOAL[GOALS[goal]] || [];
+    var keep = sel.value;
+    sel.innerHTML = '';
+    packs.forEach(function (p, i) {
+      var o = document.createElement('option');
+      o.value = String(i); o.textContent = p.name;
+      sel.appendChild(o);
+    });
+    sel.value = (keep && +keep < packs.length) ? keep : '0';
+  }
+
+  function rawRow(pack, pi, nm) {
+    if (nm !== '双端') return pack.rows[pi + '|' + nm] || [0, 0, 0, 0];
+    var a = pack.rows[pi + '|安卓'] || [0, 0, 0, 0], b = pack.rows[pi + '|iOS'] || [0, 0, 0, 0];
+    return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
+  }
   function vals(r, days) {
     var cost = r[0], act = r[1], reg = r[2], key = r[3];
     return { cost_day: cost / (days || 1), cost: cost, act: act, reg: reg, key: key,
@@ -466,13 +479,10 @@ tbody tr:hover { background: var(--fill-2); }
     }
     return h;
   }
-  function rawRow(pack, pi, nm) {
-    if (nm !== '双端') return pack.rows[pi + '|' + nm] || [0, 0, 0, 0];
-    var a = pack.rows[pi + '|安卓'] || [0, 0, 0, 0], b = pack.rows[pi + '|iOS'] || [0, 0, 0, 0];
-    return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
-  }
   function render() {
-    var pack = PACKS[+sel.value] || PACKS[0];
+    var packs = BYGOAL[GOALS[goal]] || [];
+    var pack = packs[+sel.value] || packs[0];
+    if (!pack) return;
     var cols = ORDER[goal];
     var oss = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
     var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
@@ -500,6 +510,7 @@ tbody tr:hover { background: var(--fill-2); }
     b.onclick = function () {
       goal = +b.dataset.goal;
       document.querySelectorAll('[data-goal]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      fillPacks();
       render();
     };
   });
@@ -510,6 +521,7 @@ tbody tr:hover { background: var(--fill-2); }
       render();
     };
   });
+  fillPacks();
   render();
 })();
 </script>
