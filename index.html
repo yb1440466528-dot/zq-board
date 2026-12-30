@@ -553,9 +553,17 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     return (src[k === 'reg_cost' ? 'reg' : 'key'] || {})[scope] || null;
   }
   function cell(k, cur, base, scope) {
-    var num = '<span class="num">' + fmt(k, cur) + '</span>';
-    if (!ARROW[k]) return num;
     var rng = (k === 'reg_cost' || k === 'key_cost') ? rangeFor(k, scope) : null;
+    var numAttr = '';
+    if (rng) {
+      var rt = rng.length > 1 ? rng[0] + '–' + rng[1] : String(rng[0]);
+      var ht = '<div class="tt-h">' + TITLE[k] + ' · 合理区间</div>' +
+        (cur != null ? '<div class="tt-r"><span>本周</span><b>' + fmt(k, cur) + '</b></div>' : '') +
+        '<div class="tt-r"><span>合理区间</span><b>' + rt + '</b></div>';
+      numAttr = ' data-tip="' + escAttr(ht) + '"';
+    }
+    var num = '<span class="num"' + numAttr + '>' + fmt(k, cur) + '</span>';
+    if (!ARROW[k]) return num;
     var chg = '<span class="vchg"></span>';
     if (base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
@@ -563,19 +571,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
       else {
         var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
         var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
-        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '"' + (rng ? '' : ' data-tip="' + escAttr(tip) + '"') + '>' +
+        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
           arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
       }
     }
-    var attr = '';
-    if (rng) {
-      var rt = rng.length > 1 ? rng[0] + '–' + rng[1] : String(rng[0]);
-      var ht = '<div class="tt-h">' + TITLE[k] + ' · 合理区间</div>' +
-        (cur != null ? '<div class="tt-r"><span>本周</span><b>' + fmt(k, cur) + '</b></div>' : '') +
-        '<div class="tt-r"><span>合理区间</span><b>' + rt + '</b></div>';
-      attr = ' data-tip="' + escAttr(ht) + '"';
-    }
-    return '<span class="cellin"' + attr + '>' + num + chg + '</span>';
+    return '<span class="cellin">' + num + chg + '</span>';
   }
   function render() {
     var packs = BYGOAL[GOALS[goal]] || [];
@@ -658,9 +658,17 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     return (RANGE[k === 'reg_cost' ? 'reg' : 'key'] || {})[scope] || null;
   }
   function cell(k, cur, base, scope) {
-    var num = '<span class="num">' + fmt(k, cur) + '</span>';
-    if (!ARROW[k]) return num;
     var rng = (k === 'reg_cost' || k === 'key_cost') ? rangeFor(k, scope) : null;
+    var numAttr = '';
+    if (rng) {
+      var rt = rng.length > 1 ? rng[0] + '–' + rng[1] : String(rng[0]);
+      var ht = '<div class="tt-h">' + TITLE[k] + ' · 合理区间</div>' +
+        (cur != null ? '<div class="tt-r"><span>本周</span><b>' + fmt(k, cur) + '</b></div>' : '') +
+        '<div class="tt-r"><span>合理区间</span><b>' + rt + '</b></div>';
+      numAttr = ' data-tip="' + escAttr(ht) + '"';
+    }
+    var num = '<span class="num"' + numAttr + '>' + fmt(k, cur) + '</span>';
+    if (!ARROW[k]) return num;
     var chg = '<span class="vchg"></span>';
     if (base != null && base > 0 && cur != null) {
       var d = (cur - base) / base * 100;
@@ -668,19 +676,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
       else {
         var up = d > 0, pct = (up ? '上升 ' : '下降 ') + Math.abs(d).toFixed(1) + '%';
         var tip = tipHtml(TITLE[k], fmt(k, cur), fmt(k, base), pct, up ? 'tt-up' : 'tt-down');
-        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '"' + (rng ? '' : ' data-tip="' + escAttr(tip) + '"') + '>' +
+        chg = '<span class="vchg ' + (up ? 'up' : 'down') + '" data-tip="' + escAttr(tip) + '">' +
           arw(up ? 1 : -1) + Math.abs(d).toFixed(1) + '%</span>';
       }
     }
-    var attr = '';
-    if (rng) {
-      var rt = rng.length > 1 ? rng[0] + '–' + rng[1] : String(rng[0]);
-      var ht = '<div class="tt-h">' + TITLE[k] + ' · 合理区间</div>' +
-        (cur != null ? '<div class="tt-r"><span>本周</span><b>' + fmt(k, cur) + '</b></div>' : '') +
-        '<div class="tt-r"><span>合理区间</span><b>' + rt + '</b></div>';
-      attr = ' data-tip="' + escAttr(ht) + '"';
-    }
-    return '<span class="cellin"' + attr + '>' + num + chg + '</span>';
+    return '<span class="cellin">' + num + chg + '</span>';
   }
   function render() {
     var list = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
