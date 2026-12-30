@@ -242,6 +242,7 @@ tbody tr:hover { background: var(--fill-2); }
 .osdot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
 .osdot.and { background: var(--green); }
 .osdot.ios { background: var(--accent); }
+.osdot.both { background: var(--gray); }
 .vchg { margin-left: 6px; font-size: .75rem; font-weight: 600; white-space: nowrap; }
 .vchg.up { color: var(--bad-text); }
 .vchg.down { color: var(--good-text); }
@@ -321,6 +322,11 @@ tbody tr:hover { background: var(--fill-2); }
         <div class="sec">周汇总对比</div>
         <div class="card">
           <div class="pkbar">
+            <div class="seg" role="group" aria-label="系统">
+              <button class="sbtn" data-sos="all" aria-pressed="true">双端对比</button>
+              <button class="sbtn" data-sos="安卓" aria-pressed="false">安卓</button>
+              <button class="sbtn" data-sos="iOS" aria-pressed="false">iOS</button>
+            </div>
             <div class="pklegend"><span class="up">上升 ↑</span><span class="down">下降 ↓</span></div>
           </div>
           <div class="tablecard pkwrap">
@@ -495,8 +501,13 @@ tbody tr:hover { background: var(--fill-2); }
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var ARROW = { cost_day: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var COLS = ['cost_day', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'key', 'key_cost'];
-  var OSS = ['安卓', 'iOS'];
+  var os = 'all';
 
+  function raw(pi, pf) { return ROWS[pi + '|' + pf] || [0, 0, 0, 0]; }
+  function rawTotal(pi) {
+    var a = raw(pi, '安卓'), b = raw(pi, 'iOS');
+    return [a[0] + b[0], a[1] + b[1], a[2] + b[2], a[3] + b[3]];
+  }
   function vals(r, days) {
     var cost = r[0], act = r[1], reg = r[2], key = r[3];
     return { cost_day: cost / (days || 1), cost: cost, act: act, reg: reg, key: key,
@@ -518,25 +529,38 @@ tbody tr:hover { background: var(--fill-2); }
     }
     return h;
   }
-  var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
-    COLS.map(function (k, i) { return '<th class="' + (i === 0 ? 'key' : '') + '">' + TITLE[k] + '</th>'; }).join('') + '</tr>';
-  var body = '';
-  P.forEach(function (per, pi) {
-    OSS.forEach(function (pf, j) {
-      var cur = vals(ROWS[pi + '|' + pf] || [0, 0, 0, 0], per.days);
-      var prev = pi + 1 < P.length ? vals(ROWS[(pi + 1) + '|' + pf] || [0, 0, 0, 0], P[pi + 1].days) : null;
-      body += '<tr class="' + (pi === 0 ? 'latest' : '') + '">';
-      if (j === 0) body += '<td class="when" rowspan="' + OSS.length + '">' + per.label + '</td>';
-      body += '<td class="sys"><i class="osdot ' + (pf === 'iOS' ? 'ios' : 'and') + '"></i>' + pf + '</td>';
-      COLS.forEach(function (k, i) {
-        body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null) + '</td>';
+  function render() {
+    var list = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
+    var cls = function (nm) { return nm === '双端' ? 'both' : (nm === 'iOS' ? 'ios' : 'and'); };
+    var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
+      COLS.map(function (k, i) { return '<th class="' + (i === 0 ? 'key' : '') + '">' + TITLE[k] + '</th>'; }).join('') + '</tr>';
+    var body = '';
+    P.forEach(function (per, pi) {
+      list.forEach(function (nm, j) {
+        var cur = vals(nm === '双端' ? rawTotal(pi) : raw(pi, nm), per.days);
+        var prev = pi + 1 < P.length
+          ? vals(nm === '双端' ? rawTotal(pi + 1) : raw(pi + 1, nm), P[pi + 1].days) : null;
+        body += '<tr class="' + (pi === 0 ? 'latest' : '') + '">';
+        if (j === 0) body += '<td class="when" rowspan="' + list.length + '">' + per.label + '</td>';
+        body += '<td class="sys"><i class="osdot ' + cls(nm) + '"></i>' + nm + '</td>';
+        COLS.forEach(function (k, i) {
+          body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null) + '</td>';
+        });
+        body += '</tr>';
       });
-      body += '</tr>';
     });
+    document.getElementById('sumHead').innerHTML = head;
+    document.getElementById('sumBody').innerHTML = body;
+    document.getElementById('sumEnd').textContent = '数据至 ' + P[0].end;
+  }
+  document.querySelectorAll('[data-sos]').forEach(function (b) {
+    b.onclick = function () {
+      os = b.dataset.sos;
+      document.querySelectorAll('[data-sos]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      render();
+    };
   });
-  document.getElementById('sumHead').innerHTML = head;
-  document.getElementById('sumBody').innerHTML = body;
-  document.getElementById('sumEnd').textContent = '数据至 ' + P[0].end;
+  render();
 })();
 </script>
 </body></html>
