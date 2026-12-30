@@ -253,7 +253,7 @@ tbody tr:hover { background: var(--fill-2); }
 .pktable td { border-bottom: .5px solid var(--separator); }
 .pktable tr.weeksep td { border-top: 1px solid var(--separator); }
 .tablecard { box-shadow: inset 0 0 0 1px var(--separator); }
-.pktable th, .pktable td { padding: 8px 12px; text-align: right; }
+.pktable th, .pktable td { padding: 8px 7px; text-align: right; }
 .pktable th.when, .pktable td.when, .pktable th.sys, .pktable td.sys { text-align: left; }
 .pktable th:first-child, .pktable td:first-child { padding-left: 16px; }
 .pktable tr.total td { font-weight: 600; }
@@ -277,6 +277,9 @@ tbody tr:hover { background: var(--fill-2); }
 .vchg.down { color: var(--good-text); }
 .vchg.flat { color: var(--label-2); }
 .pkfoot { padding: 8px 16px 12px; font-size: .75rem; color: var(--label-2); }
+.rng { font-size: .75rem; color: var(--label-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.summary { margin: 12px 16px 6px; font-size: .8125rem; line-height: 1.65; color: var(--label-2); }
+.summary b { color: var(--label); font-weight: 600; }
 
 /* ---- 环形图 / 条形 ---- */
 .tgrid { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; padding: 16px; }
@@ -379,6 +382,7 @@ tbody tr:hover { background: var(--fill-2); }
               <tbody id="sumBody"></tbody>
             </table>
           </div>
+          <p class="summary"><b>总结</b>　日均消耗 11,397（+4.9%）：安卓 +21.8%、iOS －9.4%；激活成本 17.42（+2.0%）基本持平，开局成本 81.18（－1.2%）基本持平；完成四局成本 140.01（+10.3%）上升，安卓 175.09（+0.6%）、iOS 114.08（+10.4%）。</p>
           
         </div>
 
@@ -403,6 +407,7 @@ tbody tr:hover { background: var(--fill-2); }
               <tbody id="pkgBody"></tbody>
             </table>
           </div>
+          <p class="summary"><b>总结</b>　开局计划（全部人群包）日均消耗 9,888（+24.6%）；开局成本 83.24（+1.6%）基本持平，开局率 21.94%（+8.1%）上升；完成四局 336，完成四局成本 147.15（+13.4%）上升。分端：安卓 开局成本 82.41（－7.6%）、iOS 84.13（+11.1%）。</p>
           
         </div>
       </section>
@@ -489,19 +494,21 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
   window.addEventListener('scroll', hide, true);
 })();
 </script>
+<script>const RANGE = {"reg":{"双端":[72,92],"安卓":[67,90],"iOS":[75,99]},"key":{"双端":[92,165],"安卓":[110,190],"iOS":[69,176]}};</script>
 <script>const PKG = {"periods":[{"label":"12/21–12/25","end":"2026-12-25","days":5},{"label":"12/14–12/20","end":"2026-12-20","days":7}],"packs":{"开局":[{"name":"全部人群包","rows":{"0|安卓":[25463.96,1493,309,150],"0|iOS":[23978.23,1214,285,186],"1|安卓":[27917.7,1637,313,146],"1|iOS":[27631.85,1702,365,282]}},{"name":"30天未登录；充值>=0;休闲房>=0.5h","rows":{"0|安卓":[3661.86,212,58,42],"0|iOS":[9168.15,630,140,97],"1|安卓":[7163.11,359,102,66],"1|iOS":[14631.44,1063,204,161]}},{"name":"30天未登录；充值>=100","rows":{"0|安卓":[3845.29,111,34,27],"0|iOS":[8942.18,310,87,53],"1|安卓":[1092.05,30,15,11],"1|iOS":[10140.35,411,118,87]}},{"name":"90天未登录；充值>=50","rows":{"0|安卓":[7925.66,590,80,22],"0|iOS":[4824.44,109,24,16],"1|安卓":[11766.85,794,104,25],"1|iOS":[1313.04,58,12,8]}},{"name":"90天未登录；无充值；休闲房>=1h","rows":{"0|安卓":[6958.58,411,106,42],"0|iOS":[291.43,11,2,0],"1|安卓":[4596.75,210,47,16],"1|iOS":[0.0,0,0,0]}},{"name":"15-21天未登录；充值>=0","rows":{"0|安卓":[3072.57,169,30,16],"0|iOS":[752.03,154,32,18],"1|安卓":[3298.94,244,45,28],"1|iOS":[1547.02,170,26,23]}}],"完成四局":[{"name":"全部人群包","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}},{"name":"30天未登录；充值>=50","rows":{"0|安卓":[4826.15,222,42,23],"0|iOS":[2717.57,343,66,48],"1|安卓":[6889.97,370,89,54],"1|iOS":[13613.59,747,159,117]}}]}};</script>
 <script>
 (function () {
   var P = PKG.periods, BYGOAL = PKG.packs;
   var GOALS = ['开局', '完成四局'];
   var TITLE = { cost_day: '消耗(日均)', cost: '消耗', act: '激活数', act_cost: '激活成本', reg: '开局数',
-    reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本' };
+    reg_cost: '开局成本', reg_rate: '开局率', key: '完成四局', key_cost: '完成四局成本',
+    reg_cost_rng: '开局区间', key_cost_rng: '四局区间' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var RATE = { reg_rate: 1 };
   var ARROW = { reg_cost: 1, key_cost: 1, reg_rate: 1 };
   var ORDER = {
-    0: ['reg_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost'],
-    1: ['key_cost', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_rate', 'key']
+    0: ['reg_cost', 'reg_cost_rng', 'cost', 'act', 'act_cost', 'reg', 'reg_rate', 'key', 'key_cost', 'key_cost_rng'],
+    1: ['key_cost', 'key_cost_rng', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_cost_rng', 'reg_rate', 'key']
   };
   var sel = document.getElementById('pkgSel');
   var goal = 0, os = 'all';
@@ -539,7 +546,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     if (RATE[k]) return (v * 100).toFixed(2) + '%';
     return Math.round(v).toLocaleString('zh-CN');
   }
-  function cell(k, cur, base) {
+  function cell(k, cur, base, scope) {
+    if (k === 'reg_cost_rng' || k === 'key_cost_rng') {
+      var rr = (RANGE[k === 'reg_cost_rng' ? 'reg' : 'key'] || {})[scope] || [];
+      return '<span class="rng">' + (rr.length ? rr[0] + '–' + rr[1] : '—') + '</span>';
+    }
     var num = '<span class="num">' + fmt(k, cur) + '</span>';
     if (!ARROW[k]) return num;
     var chg = '<span class="vchg"></span>';
@@ -562,7 +573,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     var cols = ORDER[goal];
     var oss = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
     var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
-      cols.map(function (k, i) { return '<th class="' + (i === 0 ? 'key' : '') + '">' + TITLE[k] + '</th>'; }).join('') + '</tr>';
+      cols.map(function (k, i) {
+        var tip = (k === 'reg_cost_rng' || k === 'key_cost_rng')
+          ? ' title="合理区间：近 8 周（11/9–12/28）周度实测 min–max，分整体/安卓/iOS"' : '';
+        return '<th class="' + (i === 0 ? 'key' : '') + '"' + tip + '>' + TITLE[k] + '</th>';
+      }).join('') + '</tr>';
     var body = '';
     P.forEach(function (per, pi) {
       oss.forEach(function (pf, j) {
@@ -572,7 +587,7 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
         if (j === 0) body += '<td class="when" rowspan="' + oss.length + '">' + per.label + '</td>';
         body += '<td class="sys"><span class="osb ' + (pf === '双端' ? 'both' : pf === 'iOS' ? 'ios' : 'and') + '">' + pf + '</span></td>';
         cols.forEach(function (k, i) {
-          body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null) + '</td>';
+          body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null, pf) + '</td>';
         });
         body += '</tr>';
       });
@@ -605,10 +620,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
 (function () {
   var P = SUM.periods, ROWS = SUM.rows;
   var TITLE = { cost_day: '消耗(日均)', cost: '消耗', act: '激活数', act_cost: '激活成本',
-    reg: '开局数', reg_cost: '开局成本', key: '完成四局', key_cost: '完成四局成本' };
+    reg: '开局数', reg_cost: '开局成本', key: '完成四局', key_cost: '完成四局成本',
+    reg_cost_rng: '开局区间', key_cost_rng: '四局区间' };
   var MONEY = { cost_day: 1, cost: 1, act_cost: 1, reg_cost: 1, key_cost: 1 };
   var ARROW = { cost_day: 1, reg_cost: 1, key_cost: 1 };
-  var COLS = ['cost_day', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'key', 'key_cost'];
+  var COLS = ['cost_day', 'cost', 'act', 'act_cost', 'reg', 'reg_cost', 'reg_cost_rng', 'key', 'key_cost', 'key_cost_rng'];
   var os = 'all';
 
   function raw(pi, pf) { return ROWS[pi + '|' + pf] || [0, 0, 0, 0]; }
@@ -628,7 +644,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     if (MONEY[k]) return v.toLocaleString('zh-CN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     return Math.round(v).toLocaleString('zh-CN');
   }
-  function cell(k, cur, base) {
+  function cell(k, cur, base, scope) {
+    if (k === 'reg_cost_rng' || k === 'key_cost_rng') {
+      var rr = (RANGE[k === 'reg_cost_rng' ? 'reg' : 'key'] || {})[scope] || [];
+      return '<span class="rng">' + (rr.length ? rr[0] + '–' + rr[1] : '—') + '</span>';
+    }
     var num = '<span class="num">' + fmt(k, cur) + '</span>';
     if (!ARROW[k]) return num;
     var chg = '<span class="vchg"></span>';
@@ -648,7 +668,11 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
     var list = os === 'all' ? ['双端', '安卓', 'iOS'] : [os];
     var cls = function (nm) { return nm === '双端' ? 'both' : (nm === 'iOS' ? 'ios' : 'and'); };
     var head = '<tr><th class="when">投放周期</th><th class="sys">系统</th>' +
-      COLS.map(function (k, i) { return '<th class="' + (i === 0 ? 'key' : '') + '">' + TITLE[k] + '</th>'; }).join('') + '</tr>';
+      COLS.map(function (k, i) {
+        var tip = (k === 'reg_cost_rng' || k === 'key_cost_rng')
+          ? ' title="合理区间：近 8 周（11/9–12/28）周度实测 min–max，分整体/安卓/iOS"' : '';
+        return '<th class="' + (i === 0 ? 'key' : '') + '"' + tip + '>' + TITLE[k] + '</th>';
+      }).join('') + '</tr>';
     var body = '';
     P.forEach(function (per, pi) {
       list.forEach(function (nm, j) {
@@ -659,7 +683,7 @@ function escAttr(s) { return String(s).replace(/"/g, '&quot;'); }
         if (j === 0) body += '<td class="when" rowspan="' + list.length + '">' + per.label + '</td>';
         body += '<td class="sys"><span class="osb ' + cls(nm) + '">' + nm + '</span></td>';
         COLS.forEach(function (k, i) {
-          body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null) + '</td>';
+          body += '<td class="' + (i === 0 ? 'key' : '') + '">' + cell(k, cur[k], pi === 0 && prev ? prev[k] : null, nm) + '</td>';
         });
         body += '</tr>';
       });
