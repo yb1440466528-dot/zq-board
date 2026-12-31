@@ -164,7 +164,7 @@ h1 { margin: 0; }
   gap: 12px; min-height: 52px; padding: 8px 20px; border: 0; border-bottom: .5px solid var(--separator); box-shadow: none; }
 .tb-title { font-size: 1.375rem; line-height: 1.75rem; font-weight: 700; letter-spacing: -.015em; }
 .tb-meta { font-size: .8125rem; color: var(--label-2); text-align: right; display: flex; gap: 8px; align-items: center; }
-.content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 6px 20px 56px; }
+.content { width: 100%; max-width: 1120px; margin: 0 auto; padding: 6px 20px 56px 104px; }
 
 /* ---- 分组标题 ---- */
 .sec { font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: var(--label-2);
@@ -314,15 +314,14 @@ tbody tr:hover { background: var(--fill-2); }
 .tip .tt-down { color: var(--good-text); }
 .vchg .arw { width: 10px; height: 10px; vertical-align: 0; margin-right: 2px; flex: none; }
 
-/* ---- 底部 tab bar（<900px） ---- */
-.tabbar { display: none; position: fixed; left: 50%; transform: translateX(-50%);
-  bottom: calc(8px + env(safe-area-inset-bottom, 0px)); width: min(92%, 360px); z-index: 30;
-  border-radius: 28px; padding: 4px; justify-content: space-around; }
-.tb-btn { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 44px; border: 0; border-radius: 14px; background: transparent; color: var(--label-2);
-  font-size: .6875rem; font-weight: 500; cursor: pointer; }
-.tb-btn svg { width: 22px; height: 22px; }
-.tb-btn[aria-selected="true"] { color: var(--accent-text); }
+/* ---- 左上角「账户 / 素材」玻璃浮窗 ---- */
+.floater { position: fixed; left: 14px; top: 16px; z-index: 30; display: flex; flex-direction: column; gap: 4px;
+  padding: 6px; border-radius: 24px; }
+.fl-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  width: 62px; min-height: 56px; padding: 6px 0; border: 0; border-radius: 18px; background: transparent;
+  color: var(--label-2); font-size: .6875rem; font-weight: 500; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.fl-item svg { width: 22px; height: 22px; }
+.fl-item[aria-selected="true"] { background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent-text); font-weight: 600; }
 
 /* ---- 焦点环 / 惯性 ---- */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
@@ -330,9 +329,9 @@ tbody tr:hover { background: var(--fill-2); }
 
 /* ---- 窄屏 ---- */
 @media (max-width: 899px) {
-  .sidebar { display: none; }
-  .tabbar { display: flex; }
-  .content { padding-bottom: 120px; }
+  .floater { flex-direction: row; top: 10px; left: 10px; }
+  .fl-item { flex-direction: row; width: auto; min-height: 40px; padding: 0 14px; gap: 6px; border-radius: 16px; }
+  .content { padding: 70px 16px 40px; }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stat .v { font-size: 1.5rem; line-height: 1.875rem; }
   .stat .m { font-size: .6875rem; }
@@ -349,21 +348,12 @@ tbody tr:hover { background: var(--fill-2); }
 </style>
 </head><body>
 <div class="app">
-  <aside class="sidebar glass">
-    <div class="sb-title">巨量 zq</div>
-    <nav class="sb-nav" role="tablist" aria-label="看板">
-      <button class="sb-item" role="tab" aria-selected="true" data-view="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3"/><path d="M15 10.5h3M15 13.5h3"/></svg>账户</button>
-      <button class="sb-item" role="tab" aria-selected="false" data-view="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="M8 16l3-3 2.5 2.5L16 13l2 2.5"/></svg>素材</button>
-    </nav>
-    <div class="sb-foot">6 个有消耗账户<br>171 个素材</div>
-  </aside>
+  <nav class="floater glass" role="tablist" aria-label="看板">
+    <button class="fl-item" role="tab" aria-selected="true" data-view="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3"/><path d="M15 10.5h3M15 13.5h3"/></svg><span>账户</span></button>
+    <button class="fl-item" role="tab" aria-selected="false" data-view="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="M8 16l3-3 2.5 2.5L16 13l2 2.5"/></svg><span>素材</span></button>
+  </nav>
 
   <div class="main">
-    <header class="toolbar glass">
-      <h1 class="tb-title">巨量 zq 数据</h1>
-      <div class="tb-meta"><span class="chip">本周 2026-12-28 ~ 12-31 · 4 天</span><span class="chip ghost">上周 2026-12-21 ~ 12-27 · 7 天</span></div>
-    </header>
-
     <div class="content">
       <section class="view" id="view-acc">
         <div class="stats"><div class="stat"><div class="k">总消耗</div><div class="v">33,426</div><div class="drow"><span class="pill down" data-tip="&lt;div class=&quot;tt-h&quot;&gt;总消耗 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;8,357&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;12,117&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-down&quot;&gt;下降 31.0%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>31.0%</span></div></div><div class="stat"><div class="k">激活数</div><div class="v">1,928</div><div class="drow"><span class="pill down" data-tip="&lt;div class=&quot;tt-h&quot;&gt;激活数 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;482&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;689&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-down&quot;&gt;下降 30.0%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>30.0%</span></div></div><div class="stat"><div class="k">激活成本</div><div class="v">17.34<small>元</small></div></div><div class="stat"><div class="k">开局数</div><div class="v">446</div><div class="drow"><span class="pill down" data-tip="&lt;div class=&quot;tt-h&quot;&gt;开局数 · 日均&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;112&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;149&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-down&quot;&gt;下降 25.2%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>25.2%</span></div></div><div class="stat"><div class="k">开局成本</div><div class="v">74.95<small>元</small></div><div class="drow"><span class="pill down" data-tip="&lt;div class=&quot;tt-h&quot;&gt;开局成本&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;本周&lt;/span&gt;&lt;b&gt;74.95 元&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;上周&lt;/span&gt;&lt;b&gt;81.25 元&lt;/b&gt;&lt;/div&gt;&lt;div class=&quot;tt-r&quot;&gt;&lt;span&gt;变化&lt;/span&gt;&lt;b class=&quot;tt-down&quot;&gt;下降 7.8%&lt;/b&gt;&lt;/div&gt;"><svg class="arw" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.6v8M2.4 6.2L6 9.8l3.6-3.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>7.8%</span></div></div></div>
@@ -436,10 +426,6 @@ tbody tr:hover { background: var(--fill-2); }
     </div>
   </div>
 
-  <nav class="tabbar glass" role="tablist" aria-label="看板">
-    <button class="tb-btn" role="tab" aria-selected="true" data-view="acc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.6-1.5 1.7-2.3 3-2.3s2.4.8 3 2.3"/><path d="M15 10.5h3M15 13.5h3"/></svg>账户</button>
-    <button class="tb-btn" role="tab" aria-selected="false" data-view="mat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.4"/><path d="M8 16l3-3 2.5 2.5L16 13l2 2.5"/></svg>素材</button>
-  </nav>
 </div>
 <script>
 (function () {
